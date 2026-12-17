@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Ember Roll</title>
+  <meta name="description" content="A rolling-ball platformer with five hand-built levels. Plays in your browser.">
+  <meta name="theme-color" content="#1a1230">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <noscript>Ember Roll needs JavaScript to run.</noscript>
+  <main id="stage">
+    <canvas id="game" aria-label="Ember Roll game view"></canvas>
+
+    <div id="hud">
+      <div class="chip" id="hearts"></div>
+      <div class="chip"><span class="gem">◆</span> <span id="sparks">0/0</span></div>
+      <div class="chip" id="timer">0:00</div>
+      <span class="grow"></span>
+      <button class="icon" data-action="mute" aria-label="Toggle sound">🔊</button>
+      <button class="icon" data-action="pause" aria-label="Pause">❚❚</button>
+      <div id="banner"><strong id="banner-title"></strong><span id="banner-tip"></span></div>
+    </div>
+
+    <div id="touch">
+      <div class="pad">
+        <button data-touch="left" aria-label="Roll left">◀</button>
+        <button data-touch="right" aria-label="Roll right">▶</button>
+      </div>
+      <button data-touch="jump" class="jump" aria-label="Jump">▲</button>
+    </div>
+
+    <section class="screen clear" id="screen-title">
+      <h1>Ember <em>Roll</em></h1>
+      <p class="tag">Five lands. One very round hero.</p>
+      <div class="stack">
+        <button class="primary" data-action="play" data-default>Play</button>
+        <button data-action="levels">Level select</button>
+        <button data-action="help">How to play</button>
+        <button data-action="mute">Sound: on</button>
+        <button data-action="fullscreen">Fullscreen</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-levels">
+      <h2>Choose a level</h2>
+      <div id="level-grid"></div>
+      <button data-action="title">Back</button>
+    </section>
+
+    <section class="screen" id="screen-help">
+      <h2>How to play</h2>
+      <div class="panel">
+        <dl>
+          <dt><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd></dt><dd>Roll</dd>
+          <dt><kbd>Space</kbd> <kbd>↑</kbd> <kbd>W</kbd></dt><dd>Jump (hold to go higher)</dd>
+          <dt><kbd>Esc</kbd> or <kbd>P</kbd></dt><dd>Pause</dd>
+          <dt><kbd>R</kbd></dt><dd>Return to last flag</dd>
+          <dt><kbd>M</kbd></dt><dd>Sound on or off</dd>
+        </dl>
+        <p>Stomp enemies from above, but never the spiky ones. Push crates onto red switches to open gates.
+          Flags save your spot and refill your hearts.</p>
+        <p>Stars: one for finishing, one for 80% of the sparks, one for taking no hits.</p>
+        <p>On phones use the on-screen buttons. A gamepad works too.</p>
+      </div>
+      <button data-action="title" data-default>Back</button>
+    </section>
+
+    <section class="screen" id="screen-pause">
+      <h2>Paused</h2>
+      <div class="stack">
+        <button class="primary" data-action="resume" data-default>Resume</button>
+        <button data-action="checkpoint">Back to last flag</button>
+        <button data-action="restart">Restart level</button>
+        <button data-action="mute">Sound: on</button>
+        <button data-action="levels">Level select</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-complete">
+      <h2>Level complete!</h2>
+      <div class="stars big"></div>
+      <p class="summary"></p>
+      <div class="stack">
+        <button class="primary" data-action="next" data-default>Next level</button>
+        <button data-action="restart">Replay</button>
+        <button data-action="levels">Level select</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-gameover">
+      <h2>Out of hearts</h2>
+      <p>The ember flickers, but it has not gone out.</p>
+      <div class="stack">
+        <button class="primary" data-action="restart" data-default>Try again</button>
+        <button data-action="levels">Level select</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-victory">
+      <h2>The Citadel is yours!</h2>
+      <p>The Warden has fallen and the storm is lifting.</p>
+      <div class="stars big"></div>
+      <p class="summary"></p>
+      <p class="total"></p>
+      <div class="stack">
+        <button class="primary" data-action="levels" data-default>Level select</button>
+        <button data-action="title">Title screen</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

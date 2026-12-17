@@ -1,0 +1,72 @@
+:root { --u: 1px; --ink: #fff7ec; --ember: #ff5f3d; --gold: #ffc93c; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #120d24; color: var(--ink);
+  font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; }
+body { display: flex; align-items: center; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+#stage { position: relative; overflow: hidden; }
+canvas#game { display: block; width: 100%; height: 100%; }
+button { font: inherit; font-weight: 800; color: var(--ink); cursor: pointer; border: 0; border-radius: calc(16 * var(--u));
+  background: rgba(40, 28, 74, .9); box-shadow: 0 calc(5 * var(--u)) 0 rgba(0, 0, 0, .35), inset 0 0 0 2px rgba(255, 255, 255, .16);
+  padding: calc(11 * var(--u)) calc(26 * var(--u)); font-size: calc(21 * var(--u)); transition: transform .1s, filter .1s; }
+button:hover:not(:disabled) { filter: brightness(1.2); transform: translateY(-2px); }
+button:active:not(:disabled) { transform: translateY(2px); }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+button.primary { background: linear-gradient(#ff8a4c, #e8402c); font-size: calc(27 * var(--u)); }
+
+.screen { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: safe center;
+  gap: calc(14 * var(--u)); padding: calc(20 * var(--u)); text-align: center; overflow: auto;
+  background: rgba(16, 10, 34, .66); backdrop-filter: blur(3px); }
+.screen.clear { background: linear-gradient(rgba(16, 10, 34, .1), rgba(16, 10, 34, .25)); backdrop-filter: none; }
+.screen.active { display: flex; animation: fade .25s ease-out; }
+@keyframes fade { from { opacity: 0; } }
+h1 { font-size: calc(104 * var(--u)); line-height: 1; font-weight: 900; letter-spacing: -2px; -webkit-text-stroke: calc(3 * var(--u)) #5a1d24;
+  text-shadow: 0 calc(8 * var(--u)) 0 #5a1d24, 0 calc(14 * var(--u)) calc(30 * var(--u)) rgba(0, 0, 0, .35); animation: bob 3s ease-in-out infinite; }
+h1 em { font-style: normal; color: var(--gold); }
+@keyframes bob { 50% { transform: translateY(calc(-8 * var(--u))); } }
+h2 { font-size: calc(50 * var(--u)); text-shadow: 0 calc(4 * var(--u)) 0 rgba(0, 0, 0, .4); }
+p { font-size: calc(20 * var(--u)); max-width: 40em; line-height: 1.4; }
+.tag { font-weight: 800; text-shadow: 0 2px 6px rgba(0, 0, 0, .55); }
+.stack { display: flex; flex-direction: column; gap: calc(11 * var(--u)); min-width: calc(280 * var(--u)); }
+#screen-title .stack button:not(.primary) { font-size: calc(18 * var(--u)); padding-block: calc(8 * var(--u)); }
+
+#level-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(18 * var(--u)); max-width: calc(880 * var(--u)); }
+.card { display: flex; flex-direction: column; align-items: center; gap: calc(3 * var(--u)); padding: calc(10 * var(--u)); width: calc(262 * var(--u)); }
+.card canvas { width: 100%; border-radius: calc(10 * var(--u)); }
+.card small { opacity: .75; font-size: calc(14 * var(--u)); }
+.card:disabled { cursor: not-allowed; opacity: .7; }
+.stars i { font-style: normal; color: rgba(255, 255, 255, .2); font-size: calc(24 * var(--u)); margin: 0 2px; }
+.stars i.on { color: var(--gold); text-shadow: 0 0 12px rgba(255, 201, 60, .7); }
+.stars.big i { display: inline-block; font-size: calc(76 * var(--u)); }
+.stars.big i.on { animation: pop .5s backwards cubic-bezier(.2, 2, .4, 1); }
+@keyframes pop { from { transform: scale(0) rotate(-90deg); } }
+
+.panel { background: rgba(30, 20, 60, .85); border-radius: calc(18 * var(--u)); padding: calc(18 * var(--u)) calc(30 * var(--u)); max-width: calc(720 * var(--u)); }
+.panel p { margin-top: calc(10 * var(--u)); font-size: calc(17 * var(--u)); }
+dl { display: grid; grid-template-columns: auto auto; gap: calc(8 * var(--u)) calc(24 * var(--u)); text-align: left; font-size: calc(18 * var(--u)); justify-content: center; }
+kbd { display: inline-block; min-width: 1.8em; text-align: center; background: #fff; color: #2a1d4a; border-radius: 6px; padding: 0 .4em; margin-right: 3px; font: inherit; font-weight: 800; box-shadow: 0 3px 0 #9b8fc0; }
+
+#hud { position: absolute; top: 0; left: 0; right: 0; display: none; align-items: center; gap: calc(10 * var(--u)); padding: calc(12 * var(--u)); pointer-events: none; }
+#hud.active { display: flex; }
+#hud button { pointer-events: auto; }
+.chip { background: rgba(26, 17, 52, .72); border-radius: 99px; padding: calc(7 * var(--u)) calc(16 * var(--u)); font-weight: 900; font-size: calc(22 * var(--u)); font-variant-numeric: tabular-nums; }
+#hearts i { font-style: normal; color: rgba(255, 255, 255, .22); margin: 0 1px; }
+#hearts i.on { color: #ff4d67; }
+.gem { color: var(--gold); }
+.grow { flex: 1; }
+button.icon { padding: calc(7 * var(--u)) calc(14 * var(--u)); font-size: calc(19 * var(--u)); min-width: 40px; min-height: 36px; }
+#banner { position: absolute; top: calc(90 * var(--u)); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
+  white-space: nowrap; opacity: 0; text-shadow: 0 3px 8px rgba(0, 0, 0, .7); }
+#banner strong { font-size: calc(46 * var(--u)); }
+#banner span { font-size: calc(20 * var(--u)); font-weight: 700; }
+#banner.run { animation: banner 3.2s ease forwards; }
+@keyframes banner { 0% { opacity: 0; margin-top: -20px; } 12%, 75% { opacity: 1; margin-top: 0; } 100% { opacity: 0; } }
+
+#touch { position: fixed; left: 0; right: 0; bottom: 0; display: none; justify-content: space-between; align-items: flex-end;
+  padding: 16px calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left)); pointer-events: none; z-index: 5; }
+body.touch #touch.active { display: flex; }
+#touch button { pointer-events: auto; width: 72px; height: 72px; padding: 0; border-radius: 50%; font-size: 26px; opacity: .7; touch-action: none; }
+#touch button.held { background: var(--ember); opacity: .95; }
+#touch .pad { display: flex; gap: 14px; }
+#touch .jump { width: 88px; height: 88px; }
+@media (orientation: portrait) { body.touch { align-items: flex-start; padding-top: 12vh; } }
+@media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
